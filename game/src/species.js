@@ -1,0 +1,8 @@
+// Catalogues harbour fish and computes individual catch weights and prices.
+import {range} from './random.js';
+const names=['Brassfin Dace','Lantern Goby','Saltbutton Sprat','Copperveil Roach','Gullkiss Mullet','Kelpneedle Pike','Mossback Wrasse','Bellmouth Bream','Tanglefin Perch','Glasshook Eel','Mothscale Cod','Rivetjaw Pollock','Rustbelly Ling','Wreckwhistle Sole','Coalstripe Hake','Inkcap Skate','Blackwake Bass','Channel Ghost','Widowlace Ray','Thorncrown Gurnard','Pearlscar Grouper','Griefsilver Drum','Stormbell Tuna','Thunderjaw Jack','Gateshadow Marlin','Crownwake Sturgeon','Rainspindle Gar','Old Harbour King'];
+export const SPECIES=names.map((name,i)=>{const ground=Math.min(6,1+Math.floor(i/5));return {id:'fish-'+(i+1),name,grounds:ground<6?[ground,ground+1]:[6],depth:[Math.max(0,(ground-1)*8),18+ground*12],weight:[0.2+i*.15,1.2+i*1.4],baseValue:4+i*2,rarity:1+i%5,behaviour:['runner','diver','jumper','shaker','steady'][i%5],stamina:35+i*5,shape:{bodyRatio:1.8+(i%4)*.65,finStyle:['sail','spined','rounded'][i%3],tailStyle:['forked','fan','crescent'][i%3],pattern:['stripes','spots','plain','banded'][i%4],colours:[['#b89254','#e4d19a'],['#527f83','#adc5bb'],['#6a6685','#bdabc0']][i%3]}};});
+export const speciesForGround=(ground,depth)=>SPECIES.filter(s=>s.grounds.includes(ground)&&(depth===undefined||depth>=s.depth[0]&&depth<=s.depth[1]));
+export const rollWeight=(species,rng)=>Math.round(range(rng,...species.weight)*100)/100;
+export const valueOf=(species,kg,multiplier=1)=>Math.round(species.baseValue*kg*multiplier);
+export const getSpecies=id=>SPECIES.find(s=>s.id===id);
